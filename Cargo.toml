@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/yt-brain-core",
+    "crates/yt-brain-store",
+    "crates/yt-brain-youtube",
+    "crates/yt-brain-rag",
+    "crates/yt-brain-app/src-tauri",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1.0"
+dirs = "7.0"
+regex-lite = "0.1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+ureq = { version = "3.5", features = ["json"] }

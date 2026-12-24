@@ -1,0 +1,8 @@
+[package]
+name = "yt-brain-rag"
+version = "0.1.0"
+edition = "2021"
+description = "Transcript chunking, Reciprocal Rank Fusion, and citation prompt builders for yt-brain"
+
+[dependencies]
+serde = { workspace = true }

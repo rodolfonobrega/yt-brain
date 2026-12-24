@@ -1,0 +1,10 @@
+/target/
+**/target/
+**/node_modules/
+**/dist/
+*.db
+*.db-wal
+*.db-shm
+*-preview
+skills/
+.env

@@ -1,0 +1,25 @@
+[package]
+name = "yt-brain-app"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1.0"
+dirs = "7.0"
+open = "5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2", features = [] }
+ureq = { workspace = true }
+yt-brain-core = { path = "../../yt-brain-core" }
+yt-brain-rag = { path = "../../yt-brain-rag" }
+yt-brain-store = { path = "../../yt-brain-store" }
+yt-brain-youtube = { path = "../../yt-brain-youtube" }
