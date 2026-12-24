@@ -5,6 +5,12 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      include_macos:
+        description: 'Build macOS ARM64 binary (uses higher runner minutes)'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -50,19 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-            bin: yt-brain-app
-            archive: yt-brain-linux-x86_64.tar.gz
-          - os: macos-latest
-            target: aarch64-apple-darwin
-            bin: yt-brain-app
-            archive: yt-brain-macos-arm64.tar.gz
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
-            bin: yt-brain-app.exe
-            archive: yt-brain-windows-x86_64.zip
+        include: ${{ fromJSON(inputs.include_macos && '[{"os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu","bin":"yt-brain-app","archive":"yt-brain-linux-x86_64.tar.gz"},{"os":"macos-latest","target":"aarch64-apple-darwin","bin":"yt-brain-app","archive":"yt-brain-macos-arm64.tar.gz"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc","bin":"yt-brain-app.exe","archive":"yt-brain-windows-x86_64.zip"}]' || '[{"os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu","bin":"yt-brain-app","archive":"yt-brain-linux-x86_64.tar.gz"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc","bin":"yt-brain-app.exe","archive":"yt-brain-windows-x86_64.zip"}]') }}
 
     steps:
       - uses: actions/checkout@v4
