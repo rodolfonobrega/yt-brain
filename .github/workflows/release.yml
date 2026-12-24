@@ -14,7 +14,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -29,14 +29,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: crates/yt-brain-app/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: test-linux
       - name: Install frontend dependencies & typecheck
@@ -59,14 +61,14 @@ jobs:
         include: ${{ fromJSON(inputs.include_macos && '[{"os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu","bin":"yt-brain-app","archive":"yt-brain-linux-x86_64.tar.gz"},{"os":"macos-latest","target":"aarch64-apple-darwin","bin":"yt-brain-app","archive":"yt-brain-macos-arm64.tar.gz"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc","bin":"yt-brain-app.exe","archive":"yt-brain-windows-x86_64.zip"}]' || '[{"os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu","bin":"yt-brain-app","archive":"yt-brain-linux-x86_64.tar.gz"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc","bin":"yt-brain-app.exe","archive":"yt-brain-windows-x86_64.zip"}]') }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install Linux Tauri dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libxdo-dev
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -76,10 +78,11 @@ jobs:
         run: |
           npm ci --prefer-offline --no-audit --no-fund
           npx vite build
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
+          toolchain: stable
           targets: ${{ matrix.target }}
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: build-${{ matrix.target }}
           save-if: true
@@ -99,7 +102,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/${{ matrix.bin }}" "dist/yt-brain.exe"
           Compress-Archive -Path "dist/yt-brain.exe" -DestinationPath "${{ matrix.archive }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ${{ matrix.archive }}
           path: ${{ matrix.archive }}
@@ -113,13 +116,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           path: artifacts
           merge-multiple: true
       - name: Generate SHA256SUMS.txt
         run: cd artifacts && sha256sum * > SHA256SUMS.txt
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: artifacts/*
           generate_release_notes: true
