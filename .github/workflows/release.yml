@@ -106,6 +106,7 @@ jobs:
         with:
           name: ${{ matrix.archive }}
           path: ${{ matrix.archive }}
+          compression-level: 0
           retention-days: 7
 
   release:
